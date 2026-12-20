@@ -5,41 +5,41 @@
     "nome": "lilia Roberto carlos",
     "apelido": "o congelado",
     "raridade": "lendaria",
-    "imagem": "figurinhas/lilia Roberto carlos.jpg"
+    "imagem": "figurinhas/lilia Roberto carlos.png"
   },
   {
     "id": 2,
     "nome": "Floyd padre",
     "apelido": "o melhor casamenteiro",
     "raridade": "rara",
-    "imagem": "figurinhas/Floyd padre.jpg"
+    "imagem": "figurinhas/Floyd padre.png"
   },
   {
     "id": 3,
     "nome": "picole roberto lilia",
     "apelido": "radioativo",
     "raridade": "comum",
-    "imagem": "figurinhas/picole roberto lilia.jpg"
+    "imagem": "figurinhas/picole roberto lilia.png"
   },
   {
     "id": 4,
-    "nome": "Pedro",
-    "apelido": "O Misterioso",
-    "raridade": "comum",
-    "imagem": "figurinhas/pedro.jpg"
+    "nome": "deuce Rapunzel",
+    "apelido": "jogue seus cabelos",
+    "raridade": "rara",
+    "imagem": "figurinhas/pedro.png"
   },
   {
     "id": 5,
     "nome": "absolute skully",
     "apelido": "⭐",
     "raridade": "comun",
-    "imagem": "figurinhas/absolute skully.jpg"
+    "imagem": "figurinhas/absolute skully.png"
   },
   {
     "id": 6,
     "nome": "limonada radioativa",
     "apelido": "nao tome por favor",
     "raridade": "comum",
-    "imagem": "figurinhas/limonada radioativa.jpg"
+    "imagem": "figurinhas/limonada radioativa.png"
   }
 ]
