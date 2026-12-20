@@ -32,7 +32,7 @@
     "id": 5,
     "nome": "absolute skully",
     "apelido": "⭐",
-    "raridade": "comun",
+    "raridade": "comum",
     "imagem": "figurinhas/absolute skully.png"
   },
   {
@@ -48,7 +48,7 @@
     "apelido": "vibes natalinas",
     "raridade": "comum",
     "imagem": "figurinhas/idia reninha vibes.png"
-    },
+  },
   {
     "id": 8,
     "nome": "IDIA CARECAAAAAA",
@@ -56,4 +56,4 @@
     "raridade": "rara",
     "imagem": "figurinhas/IDIA CARECAAAAAA.png"
   }
-  [
+]
