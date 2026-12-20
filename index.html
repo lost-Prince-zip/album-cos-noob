@@ -7,168 +7,217 @@
 <title>Álbum Cos Noob</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- background:#090d19;
- color:white;
- font-family:Arial,sans-serif;
+* {
+  box-sizing: border-box;
 }
 
-header{
- text-align:center;
- padding:25px 15px;
- background:linear-gradient(135deg,#172b54,#111827);
- border-bottom:2px solid #36d9ff;
+body {
+  margin: 0;
+  background: #090d19;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
-header h1{color:#45dcff;margin:0}
-
-nav{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:8px;
- padding:14px;
- background:#10182b;
- position:sticky;
- top:0;
- z-index:5;
+header {
+  text-align: center;
+  padding: 25px 15px;
+  background: linear-gradient(135deg, #172b54, #111827);
+  border-bottom: 2px solid #36d9ff;
 }
 
-button{
- background:#193454;
- color:white;
- border:1px solid #38cfff;
- border-radius:10px;
- padding:12px 16px;
- cursor:pointer;
- font-weight:bold;
+header h1 {
+  color: #45dcff;
+  margin: 0;
 }
 
-button:hover{background:#23628c}
-
-main{
- max-width:1100px;
- margin:auto;
- padding:20px;
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: #10182b;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
-section{display:none}
-section.active{display:block}
-
-input{
- width:100%;
- padding:12px;
- margin:7px 0 14px;
- background:#101a2c;
- color:white;
- border:1px solid #405574;
- border-radius:8px;
+button {
+  background: #193454;
+  color: white;
+  border: 1px solid #38cfff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.form,.stat,.card{
- background:#151f35;
- border-radius:14px;
- padding:15px;
+button:hover {
+  background: #23628c;
 }
 
-.form{margin-top:18px}
-
-.stats{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- margin:20px 0;
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
 }
 
-.stat{
- flex:1;
- min-width:120px;
- text-align:center;
+section {
+  display: none;
 }
 
-.stat strong{
- display:block;
- font-size:25px;
- color:#43dcff;
+section.active {
+  display: block;
 }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:15px;
- margin-top:20px;
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 14px;
+  background: #101a2c;
+  color: white;
+  border: 1px solid #405574;
+  border-radius: 8px;
 }
 
-.card{
- text-align:center;
- border:1px solid #344665;
- overflow:hidden;
+.form, .stat, .card {
+  background: #151f35;
+  border-radius: 14px;
+  padding: 15px;
 }
 
-.card img{
- width:100%;
- aspect-ratio:3/4;
- object-fit:cover;
- border-radius:9px;
- background:#25334d;
+.form {
+  margin-top: 18px;
 }
 
-.card h3{font-size:15px;margin:10px 0 5px}
-.card p{font-size:12px;color:#b8c6df}
-
-.comum{border-color:#9ba8b8}
-.rara{border-color:#32d9ff;box-shadow:0 0 9px #32d9ff55}
-.epica{border-color:#bb72ff;box-shadow:0 0 12px #bb72ff66}
-.lendaria{border-color:#ffbd37;box-shadow:0 0 15px #ffbd3777}
-
-.pack{
- background:linear-gradient(145deg,#173e6a,#30165b);
- padding:25px;
- border-radius:18px;
- text-align:center;
- border:2px solid #41d9ff;
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
 }
 
-.emoji{font-size:65px}
-
-#resultado{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin-top:20px;
+.stat {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
 }
 
-.muted{color:#9eabc3;font-size:13px}
-
-.warning{
- background:#493b1d;
- border:1px solid #b98c35;
- padding:12px;
- border-radius:10px;
- font-size:13px;
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: #43dcff;
 }
 
-.success{
- background:#153b31;
- border:1px solid #35c99b;
- padding:12px;
- border-radius:10px;
- font-size:13px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
 }
 
-#userInfo{
- color:#9fdfff;
- text-align:center;
- padding:8px;
+.card {
+  text-align: center;
+  border: 1px solid #344665;
+  overflow: hidden;
 }
 
-.hidden{display:none!important}
+.card img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #25334d;
+}
 
-@media(max-width:500px){
- #resultado{grid-template-columns:repeat(2,1fr)}
+.card h3 {
+  font-size: 15px;
+  margin: 10px 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.card p {
+  font-size: 12px;
+  color: #b8c6df;
+}
+
+.comum {
+  border-color: #9ba8b8;
+}
+
+.rara {
+  border-color: #32d9ff;
+  box-shadow: 0 0 9px #32d9ff55;
+}
+
+.epica {
+  border-color: #bb72ff;
+  box-shadow: 0 0 12px #bb72ff66;
+}
+
+.lendaria {
+  border-color: #ffbd37;
+  box-shadow: 0 0 15px #ffbd3777;
+}
+
+.pack {
+  background: linear-gradient(145deg, #173e6a, #30165b);
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  border: 2px solid #41d9ff;
+}
+
+.emoji {
+  font-size: 65px;
+}
+
+#resultado {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.muted {
+  color: #9eabc3;
+  font-size: 13px;
+}
+
+.warning {
+  background: #493b1d;
+  border: 1px solid #b98c35;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.success {
+  background: #153b31;
+  border: 1px solid #35c99b;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+#userInfo {
+  color: #9fdfff;
+  text-align: center;
+  padding: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.card img.erro {
+  display: none;
+}
+
+@media(max-width: 500px) {
+  #resultado {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 </style>
 </head>
@@ -176,98 +225,114 @@ input{
 <body>
 
 <header>
-<h1>⭐ ÁLBUM COS NOOB ⭐</h1>
-<p>Complete sua coleção e encontre todas as figurinhas!</p>
-<div id="userInfo">Você não está conectado.</div>
+  <h1>⭐ ÁLBUM COS NOOB ⭐</h1>
+  <p>Complete sua coleção e encontre todas as figurinhas!</p>
+  <div id="userInfo">Você não está conectado.</div>
 </header>
 
 <nav id="menu" class="hidden">
-<button onclick="show('inicio')">Início</button>
-<button onclick="show('pacotes')">Pacotinhos</button>
-<button onclick="show('album')">Meu álbum</button>
-<button onclick="show('repetidas')">Repetidas</button>
-<button onclick="logout()">Sair</button>
+  <button onclick="show('inicio')">Início</button>
+  <button onclick="show('pacotes')">Pacotinhos</button>
+  <button onclick="show('album')">Meu álbum</button>
+  <button onclick="show('repetidas')">Repetidas</button>
+  <button onclick="logout()">Sair</button>
 </nav>
 
 <main>
 
 <section id="login" class="active">
 
-<h2>🔐 Entrar no álbum</h2>
+  <h2>🔐 Entrar no álbum</h2>
 
-<div class="form">
-<label>Usuário</label>
-<input id="loginUser" placeholder="Seu usuário">
+  <div class="form">
+    <label>Usuário</label>
+    <input id="loginUser" placeholder="Seu usuário">
 
-<label>Senha</label>
-<input id="loginPass" type="password" placeholder="Sua senha">
+    <label>Senha</label>
+    <input id="loginPass" type="password" placeholder="Sua senha">
 
-<button onclick="login()">ENTRAR</button>
-</div>
+    <button onclick="login()">ENTRAR</button>
+  </div>
 
-<div class="form">
-<h3>👥 Criar conta de integrante</h3>
-<p class="muted">Crie sua conta para ter seu álbum.</p>
+  <div class="form">
+    <h3>👥 Criar conta de integrante</h3>
+    <p class="muted">Crie sua conta para ter seu álbum.</p>
 
-<input id="newUser" placeholder="Escolha um usuário">
-<input id="newPass" type="password" placeholder="Escolha uma senha">
+    <input id="newUser" placeholder="Escolha um usuário">
+    <input id="newPass" type="password" placeholder="Escolha uma senha">
 
-<button onclick="register()">CRIAR CONTA</button>
-</div>
+    <button onclick="register()">CRIAR CONTA</button>
+  </div>
 
-<div class="warning">
-As coleções ficam salvas neste navegador.
-O catálogo oficial é compartilhado pelo GitHub.
-</div>
+  <div class="warning">
+    As coleções ficam salvas neste navegador.
+    O catálogo é compartilhado pelo GitHub.
+  </div>
 
 </section>
 
 <section id="inicio">
 
-<h2>Bem-vindo ao álbum!</h2>
-<p>Abra pacotinhos e descubra seus personagens.</p>
+  <h2>Bem-vindo ao álbum!</h2>
+  <p>Abra pacotinhos e descubra seus personagens.</p>
 
-<div class="stats">
-<div class="stat">Colecionadas<strong id="total">0</strong></div>
-<div class="stat">Disponíveis<strong id="disponiveis">0</strong></div>
-<div class="stat">Repetidas<strong id="reps">0</strong></div>
-</div>
+  <div class="success" id="statusCatalogo">
+    Carregando catálogo...
+  </div>
 
-<button onclick="show('pacotes')">🎁 Abrir pacotinho</button>
+  <div class="stats">
+    <div class="stat">
+      Colecionadas
+      <strong id="total">0</strong>
+    </div>
 
-<h2>Últimas figurinhas</h2>
-<div class="grid" id="recentes"></div>
+    <div class="stat">
+      Disponíveis
+      <strong id="disponiveis">0</strong>
+    </div>
+
+    <div class="stat">
+      Repetidas
+      <strong id="reps">0</strong>
+    </div>
+  </div>
+
+  <button onclick="show('pacotes')">🎁 Abrir pacotinho</button>
+
+  <h2>Últimas figurinhas</h2>
+  <div class="grid" id="recentes"></div>
 
 </section>
 
 <section id="pacotes">
 
-<h2>🎁 Pacotinhos</h2>
+  <h2>🎁 Pacotinhos</h2>
 
-<div class="pack">
-<div class="emoji">🎁</div>
-<h2>Pacote Cos Noob</h2>
-<p>Descubra 3 figurinhas aleatórias!</p>
-<button onclick="abrirPacote()">ABRIR PACOTINHO</button>
-</div>
+  <div class="pack">
+    <div class="emoji">🎁</div>
+    <h2>Pacote Cos Noob</h2>
+    <p>Descubra 3 figurinhas aleatórias!</p>
+    <button onclick="abrirPacote()">ABRIR PACOTINHO</button>
+  </div>
 
-<h2>Resultado da abertura</h2>
-<div id="resultado"></div>
+  <h2>Resultado da abertura</h2>
+  <div id="resultado"></div>
 
 </section>
 
 <section id="album">
 
-<h2>📖 Meu álbum</h2>
-<p class="muted">Todas as figurinhas que você já encontrou.</p>
-<div class="grid" id="colecao"></div>
+  <h2>📖 Meu álbum</h2>
+  <p class="muted">Todas as figurinhas do catálogo. As não encontradas ficam misteriosas.</p>
+
+  <div class="grid" id="colecao"></div>
 
 </section>
 
 <section id="repetidas">
 
-<h2>🔁 Figurinhas repetidas</h2>
-<div class="grid" id="duplicadas"></div>
+  <h2>🔁 Figurinhas repetidas</h2>
+  <div class="grid" id="duplicadas"></div>
 
 </section>
 
@@ -279,15 +344,12 @@ O catálogo oficial é compartilhado pelo GitHub.
 // CONFIGURAÇÃO
 // =====================================
 
-// O arquivo catalogo.json deve ficar
-// na mesma pasta que index.html.
-
 const ARQUIVO_CATALOGO = "./catalogo.json";
 
 let figurinhas = [];
 
 let usuarios = JSON.parse(
- localStorage.getItem("cos_usuarios") || "[]"
+  localStorage.getItem("cos_usuarios") || "[]"
 );
 
 let atual = null;
@@ -296,53 +358,97 @@ let atual = null;
 // CARREGAR CATÁLOGO
 // =====================================
 
-async function carregarCatalogo(){
+async function carregarCatalogo() {
 
- try{
+  const status = document.getElementById("statusCatalogo");
 
- const resposta = await fetch(
- ARQUIVO_CATALOGO + "?v=" + Date.now(),
- {cache:"no-store"}
- );
+  try {
 
- if(!resposta.ok){
- throw new Error("Erro HTTP " + resposta.status);
- }
+    const resposta = await fetch(
+      ARQUIVO_CATALOGO + "?v=" + Date.now(),
+      { cache: "no-store" }
+    );
 
- const dados = await resposta.json();
+    if (!resposta.ok) {
+      throw new Error("Erro HTTP " + resposta.status);
+    }
 
- if(!Array.isArray(dados)){
- throw new Error("O catálogo precisa ser uma lista.");
- }
+    const dados = await resposta.json();
 
- figurinhas = dados.map(f=>({
- ...f,
- raridade:
- String(f.raridade || "comum").toLowerCase() === "comun"
- ? "comum"
- : String(f.raridade || "comum").toLowerCase()
- }));
+    if (!Array.isArray(dados)) {
+      throw new Error("O catálogo precisa ser uma lista.");
+    }
 
- if(atual){
- atualizar();
- }
+    const ids = new Set();
 
- console.log("Figurinhas carregadas:",figurinhas.length);
+    figurinhas = dados.map(f => {
 
- }catch(erro){
+      if (
+        f.id === undefined ||
+        f.id === null ||
+        String(f.id).trim() === ""
+      ) {
+        throw new Error("Existe uma figurinha sem ID.");
+      }
 
- console.error(erro);
+      const id = String(f.id);
 
- figurinhas = [];
+      if (ids.has(id)) {
+        throw new Error("ID duplicado: " + id);
+      }
 
- document.getElementById("userInfo").textContent =
- "Erro ao carregar o catálogo.";
+      ids.add(id);
 
- alert(
- "Não foi possível carregar catalogo.json. Confira o nome do arquivo e se ele está junto do index.html."
- );
+      const raridade = String(
+        f.raridade || "comum"
+      ).toLowerCase();
 
- }
+      return {
+        ...f,
+        id: id,
+        nome: String(f.nome || "Figurinha sem nome"),
+        apelido: String(f.apelido || ""),
+        imagem: String(f.imagem || ""),
+        raridade: raridade === "comun"
+          ? "comum"
+          : raridade
+      };
+
+    });
+
+    status.textContent =
+      "✅ Catálogo carregado! " +
+      figurinhas.length +
+      " figurinhas disponíveis.";
+
+    status.className = "success";
+
+    console.log(
+      "Catálogo carregado:",
+      figurinhas.length,
+      figurinhas
+    );
+
+    if (atual) {
+      atualizar();
+    }
+
+  } catch (erro) {
+
+    console.error("Erro no catálogo:", erro);
+
+    figurinhas = [];
+
+    status.textContent =
+      "❌ Erro ao carregar o catálogo: " + erro.message;
+
+    status.className = "warning";
+
+    alert(
+      "Não foi possível carregar catalogo.json. Confira se o arquivo está correto e na mesma pasta do index.html."
+    );
+
+  }
 
 }
 
@@ -350,104 +456,113 @@ async function carregarCatalogo(){
 // CONTAS
 // =====================================
 
-function guardar(){
- localStorage.setItem(
- "cos_usuarios",
- JSON.stringify(usuarios)
- );
-}
+function guardar() {
 
-function login(){
-
- const u = document.getElementById("loginUser").value.trim();
- const p = document.getElementById("loginPass").value;
-
- const conta = usuarios.find(x=>
- x.nome.toLowerCase() === u.toLowerCase() &&
- x.senha === p
- );
-
- if(!conta){
- alert("Usuário ou senha incorretos!");
- return;
- }
-
- atual = conta;
-
- entrar();
+  localStorage.setItem(
+    "cos_usuarios",
+    JSON.stringify(usuarios)
+  );
 
 }
 
-function register(){
+function login() {
 
- const nome = document.getElementById("newUser").value.trim();
- const senha = document.getElementById("newPass").value;
+  const u = document.getElementById("loginUser").value.trim();
+  const p = document.getElementById("loginPass").value;
 
- if(!nome || !senha){
- alert("Preencha usuário e senha.");
- return;
- }
+  const conta = usuarios.find(x =>
+    x.nome.toLowerCase() === u.toLowerCase() &&
+    x.senha === p
+  );
 
- if(usuarios.some(x=>
- x.nome.toLowerCase() === nome.toLowerCase()
- )){
- alert("Usuário já existe!");
- return;
- }
+  if (!conta) {
+    alert("Usuário ou senha incorretos!");
+    return;
+  }
 
- usuarios.push({
- nome:nome,
- senha:senha,
- inventario:{}
- });
+  if (!conta.inventario) {
+    conta.inventario = {};
+  }
 
- guardar();
+  atual = conta;
 
- alert("Conta criada! Agora faça login.");
+  entrar();
 
 }
 
-function entrar(){
+function register() {
 
- document.getElementById("login").classList.remove("active");
+  const nome = document.getElementById("newUser").value.trim();
+  const senha = document.getElementById("newPass").value;
 
- document.getElementById("menu").classList.remove("hidden");
+  if (!nome || !senha) {
+    alert("Preencha usuário e senha.");
+    return;
+  }
 
- document.getElementById("userInfo").textContent =
- "👤 " + atual.nome;
+  if (usuarios.some(x =>
+    x.nome.toLowerCase() === nome.toLowerCase()
+  )) {
+    alert("Usuário já existe!");
+    return;
+  }
 
- show("inicio");
+  usuarios.push({
+    nome: nome,
+    senha: senha,
+    inventario: {}
+  });
+
+  guardar();
+
+  document.getElementById("newUser").value = "";
+  document.getElementById("newPass").value = "";
+
+  alert("Conta criada! Agora faça login.");
 
 }
 
-function logout(){
+function entrar() {
 
- atual = null;
+  document.getElementById("login").classList.remove("active");
 
- document.getElementById("menu").classList.add("hidden");
+  document.getElementById("menu").classList.remove("hidden");
 
- document.getElementById("userInfo").textContent =
- "Você não está conectado.";
+  document.getElementById("userInfo").textContent =
+    "👤 " + atual.nome;
 
- document.querySelectorAll("main section").forEach(s=>{
- s.classList.remove("active");
- });
-
- document.getElementById("login").classList.add("active");
+  show("inicio");
 
 }
 
-function show(id){
+function logout() {
 
- if(!atual)return;
+  atual = null;
 
- document.querySelectorAll("main section").forEach(s=>{
- s.classList.remove("active");
- });
+  document.getElementById("menu").classList.add("hidden");
 
- document.getElementById(id).classList.add("active");
+  document.getElementById("userInfo").textContent =
+    "Você não está conectado.";
 
- atualizar();
+  document.querySelectorAll("main section").forEach(s => {
+    s.classList.remove("active");
+  });
+
+  document.getElementById("login").classList.add("active");
+
+}
+
+function show(id) {
+
+  if (!atual) return;
+
+  document.querySelectorAll("main section").forEach(s => {
+    s.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  atualizar();
 
 }
 
@@ -455,15 +570,33 @@ function show(id){
 // INVENTÁRIO
 // =====================================
 
-function inventario(){
- return atual ? atual.inventario : {};
+function inventario() {
+
+  return atual ? atual.inventario : {};
+
 }
 
-function salvarInventario(){
+function salvarInventario() {
 
- if(!atual)return;
+  if (!atual) return;
 
- guardar();
+  guardar();
+
+}
+
+// =====================================
+// SEGURANÇA DE TEXTO
+// =====================================
+
+function esc(s) {
+
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 
 }
 
@@ -471,41 +604,41 @@ function salvarInventario(){
 // CARDS
 // =====================================
 
-function esc(s){
+function criarCard(f, q = 0) {
 
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;",
- "<":"&lt;",
- ">":"&gt;",
- '"':"&quot;",
- "'":"&#39;"
- }[c]));
+  const raridade = [
+    "comum",
+    "rara",
+    "epica",
+    "lendaria"
+  ].includes(f.raridade)
+    ? f.raridade
+    : "comum";
 
-}
+  const imagem = f.imagem
+    ? `<img
+        src="${esc(f.imagem)}"
+        alt="${esc(f.nome)}"
+        loading="lazy"
+        onerror="this.classList.add('erro')"
+      >`
+    : `<p>Imagem não cadastrada</p>`;
 
-function criarCard(f,q=0){
+  return `
+    <div class="card ${raridade}">
 
- return `
- <div class="card ${esc(f.raridade)}">
+      ${imagem}
 
- <img
- src="${esc(f.imagem)}"
- alt="${esc(f.nome)}"
- loading="lazy"
- onerror="this.style.display='none';
- this.insertAdjacentHTML('afterend','<p>Imagem não encontrada</p>')"
- >
+      <h3>${esc(f.nome)}</h3>
 
- <h3>${esc(f.nome)}</h3>
+      <p>${esc(f.apelido)}</p>
 
- <p>${esc(f.apelido || "")}</p>
+      <p>${esc(raridade.toUpperCase())}</p>
 
- <p>${esc(f.raridade.toUpperCase())}</p>
+      ${q ? `<p>Quantidade: ${q}</p>` : ""}
 
- ${q ? `<p>Quantidade: ${q}</p>` : ""}
-
- </div>
- `;
+    </div>
+  `;
 
 }
 
@@ -513,56 +646,77 @@ function criarCard(f,q=0){
 // ATUALIZAR SITE
 // =====================================
 
-function atualizar(){
+function atualizar() {
 
- if(!atual)return;
+  if (!atual) return;
 
- const inv = inventario();
+  const inv = inventario();
 
- const encontrados = figurinhas.filter(
- f=>(inv[f.id] || 0)>0
- ).length;
+  const encontrados = figurinhas.filter(
+    f => (Number(inv[f.id]) || 0) > 0
+  ).length;
 
- const repetidas = figurinhas.reduce(
- (a,f)=>a+Math.max(0,(inv[f.id] || 0)-1),
- 0
- );
+  const repetidas = figurinhas.reduce(
+    (a, f) => a + Math.max(
+      0,
+      (Number(inv[f.id]) || 0) - 1
+    ),
+    0
+  );
 
- document.getElementById("total").textContent =
- encontrados;
+  document.getElementById("total").textContent =
+    encontrados;
 
- document.getElementById("disponiveis").textContent =
- Math.max(0,figurinhas.length-encontrados);
+  document.getElementById("disponiveis").textContent =
+    Math.max(0, figurinhas.length - encontrados);
 
- document.getElementById("reps").textContent =
- repetidas;
+  document.getElementById("reps").textContent =
+    repetidas;
 
- document.getElementById("colecao").innerHTML =
- figurinhas.map(f=>
- (inv[f.id] || 0)>0
- ? criarCard(f,inv[f.id])
- : `
- <div class="card">
- <div style="aspect-ratio:3/4;display:grid;
- place-items:center;font-size:55px;background:#26344c">
- ❔
- </div>
- <h3>Figurinha misteriosa</h3>
- <p>Ainda não encontrada</p>
- </div>
- `
- ).join("");
+  // ÁLBUM
 
- document.getElementById("duplicadas").innerHTML =
- figurinhas.filter(f=>(inv[f.id] || 0)>1)
- .map(f=>criarCard(f,inv[f.id]))
- .join("") || "<p>Nenhuma repetida ainda!</p>";
+  document.getElementById("colecao").innerHTML =
+    figurinhas.map(f => {
 
- document.getElementById("recentes").innerHTML =
- figurinhas.filter(f=>(inv[f.id] || 0)>0)
- .slice(-3)
- .map(f=>criarCard(f,inv[f.id]))
- .join("") || "<p>Abra seu primeiro pacote!</p>";
+      if ((Number(inv[f.id]) || 0) > 0) {
+        return criarCard(f, Number(inv[f.id]));
+      }
+
+      return `
+        <div class="card">
+          <div style="
+            aspect-ratio:3/4;
+            display:grid;
+            place-items:center;
+            font-size:55px;
+            background:#26344c;
+          ">
+            ❔
+          </div>
+
+          <h3>Figurinha misteriosa</h3>
+          <p>Ainda não encontrada</p>
+        </div>
+      `;
+
+    }).join("");
+
+  // REPETIDAS
+
+  document.getElementById("duplicadas").innerHTML =
+    figurinhas
+      .filter(f => (Number(inv[f.id]) || 0) > 1)
+      .map(f => criarCard(f, Number(inv[f.id])))
+      .join("") || "<p>Nenhuma repetida ainda!</p>";
+
+  // RECENTES
+
+  document.getElementById("recentes").innerHTML =
+    figurinhas
+      .filter(f => (Number(inv[f.id]) || 0) > 0)
+      .slice(-3)
+      .map(f => criarCard(f, Number(inv[f.id])))
+      .join("") || "<p>Abra seu primeiro pacote!</p>";
 
 }
 
@@ -570,33 +724,38 @@ function atualizar(){
 // PACOTINHOS
 // =====================================
 
-function abrirPacote(){
+function abrirPacote() {
 
- if(!figurinhas.length){
- alert("O catálogo está vazio ou não foi carregado.");
- return;
- }
+  if (!atual) {
+    alert("Faça login primeiro!");
+    return;
+  }
 
- const resultado = document.getElementById("resultado");
+  if (!figurinhas.length) {
+    alert("O catálogo está vazio ou não foi carregado.");
+    return;
+  }
 
- resultado.innerHTML = "";
+  const resultado = document.getElementById("resultado");
 
- for(let i=0;i<3;i++){
+  resultado.innerHTML = "";
 
- const f = figurinhas[
- Math.floor(Math.random()*figurinhas.length)
- ];
+  for (let i = 0; i < 3; i++) {
 
- atual.inventario[f.id] =
- (atual.inventario[f.id] || 0)+1;
+    const f = figurinhas[
+      Math.floor(Math.random() * figurinhas.length)
+    ];
 
- resultado.innerHTML += criarCard(f);
+    atual.inventario[f.id] =
+      (Number(atual.inventario[f.id]) || 0) + 1;
 
- }
+    resultado.innerHTML += criarCard(f);
 
- salvarInventario();
+  }
 
- atualizar();
+  salvarInventario();
+
+  atualizar();
 
 }
 
