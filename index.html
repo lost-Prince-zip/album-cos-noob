@@ -8,85 +8,165 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#090d19;color:white;
- font-family:Arial,sans-serif
+ margin:0;
+ background:#090d19;
+ color:white;
+ font-family:Arial,sans-serif;
 }
+
 header{
- text-align:center;padding:25px 15px;
+ text-align:center;
+ padding:25px 15px;
  background:linear-gradient(135deg,#172b54,#111827);
- border-bottom:2px solid #36d9ff
+ border-bottom:2px solid #36d9ff;
 }
+
 header h1{color:#45dcff;margin:0}
+
 nav{
- display:flex;flex-wrap:wrap;justify-content:center;
- gap:8px;padding:14px;background:#10182b;
- position:sticky;top:0;z-index:5
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ padding:14px;
+ background:#10182b;
+ position:sticky;
+ top:0;
+ z-index:5;
 }
+
 button{
- background:#193454;color:white;
- border:1px solid #38cfff;border-radius:10px;
- padding:12px 16px;cursor:pointer;font-weight:bold
+ background:#193454;
+ color:white;
+ border:1px solid #38cfff;
+ border-radius:10px;
+ padding:12px 16px;
+ cursor:pointer;
+ font-weight:bold;
 }
+
 button:hover{background:#23628c}
-button.danger{background:#51232d;border-color:#ff6565}
-button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1100px;margin:auto;padding:20px}
+
+main{
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
+}
+
 section{display:none}
 section.active{display:block}
+
 input{
- width:100%;padding:12px;margin:7px 0 14px;
- background:#101a2c;color:white;
- border:1px solid #405574;border-radius:8px
+ width:100%;
+ padding:12px;
+ margin:7px 0 14px;
+ background:#101a2c;
+ color:white;
+ border:1px solid #405574;
+ border-radius:8px;
 }
+
 .form,.stat,.card{
- background:#151f35;border-radius:14px;padding:15px
+ background:#151f35;
+ border-radius:14px;
+ padding:15px;
 }
+
 .form{margin-top:18px}
+
 .stats{
- display:flex;gap:10px;flex-wrap:wrap;margin:20px 0
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:20px 0;
 }
-.stat{flex:1;min-width:120px;text-align:center}
+
+.stat{
+ flex:1;
+ min-width:120px;
+ text-align:center;
+}
+
 .stat strong{
- display:block;font-size:25px;color:#43dcff
+ display:block;
+ font-size:25px;
+ color:#43dcff;
 }
+
 .grid{
  display:grid;
  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:15px;margin-top:20px
+ gap:15px;
+ margin-top:20px;
 }
-.card{text-align:center;border:1px solid #344665;overflow:hidden}
+
+.card{
+ text-align:center;
+ border:1px solid #344665;
+ overflow:hidden;
+}
+
 .card img{
- width:100%;aspect-ratio:3/4;object-fit:cover;
- border-radius:9px;background:#25334d
+ width:100%;
+ aspect-ratio:3/4;
+ object-fit:cover;
+ border-radius:9px;
+ background:#25334d;
 }
+
 .card h3{font-size:15px;margin:10px 0 5px}
 .card p{font-size:12px;color:#b8c6df}
+
 .comum{border-color:#9ba8b8}
 .rara{border-color:#32d9ff;box-shadow:0 0 9px #32d9ff55}
 .epica{border-color:#bb72ff;box-shadow:0 0 12px #bb72ff66}
 .lendaria{border-color:#ffbd37;box-shadow:0 0 15px #ffbd3777}
+
 .pack{
  background:linear-gradient(145deg,#173e6a,#30165b);
- padding:25px;border-radius:18px;text-align:center;
- border:2px solid #41d9ff
+ padding:25px;
+ border-radius:18px;
+ text-align:center;
+ border:2px solid #41d9ff;
 }
+
 .emoji{font-size:65px}
+
 #resultado{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin-top:20px
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-top:20px;
 }
+
 .muted{color:#9eabc3;font-size:13px}
-.hidden{display:none!important}
+
 .warning{
- background:#493b1d;border:1px solid #b98c35;
- padding:12px;border-radius:10px;font-size:13px
+ background:#493b1d;
+ border:1px solid #b98c35;
+ padding:12px;
+ border-radius:10px;
+ font-size:13px;
 }
+
 .success{
- background:#153b31;border:1px solid #35c99b;
- padding:12px;border-radius:10px;font-size:13px
+ background:#153b31;
+ border:1px solid #35c99b;
+ padding:12px;
+ border-radius:10px;
+ font-size:13px;
 }
-#userInfo{color:#9fdfff;text-align:center;padding:8px}
+
+#userInfo{
+ color:#9fdfff;
+ text-align:center;
+ padding:8px;
+}
+
+.hidden{display:none!important}
+
 @media(max-width:500px){
  #resultado{grid-template-columns:repeat(2,1fr)}
 }
@@ -106,14 +186,13 @@ input{
 <button onclick="show('pacotes')">Pacotinhos</button>
 <button onclick="show('album')">Meu álbum</button>
 <button onclick="show('repetidas')">Repetidas</button>
-<button id="adminButton" class="hidden"
- onclick="show('admin')">👑 Painel ADM</button>
 <button onclick="logout()">Sair</button>
 </nav>
 
 <main>
 
 <section id="login" class="active">
+
 <h2>🔐 Entrar no álbum</h2>
 
 <div class="form">
@@ -128,7 +207,7 @@ input{
 
 <div class="form">
 <h3>👥 Criar conta de integrante</h3>
-<p class="muted">Crie sua conta para ter seu álbum neste navegador.</p>
+<p class="muted">Crie sua conta para ter seu álbum.</p>
 
 <input id="newUser" placeholder="Escolha um usuário">
 <input id="newPass" type="password" placeholder="Escolha uma senha">
@@ -137,21 +216,14 @@ input{
 </div>
 
 <div class="warning">
-As contas e coleções deste modelo ficam salvas somente no navegador.
-O catálogo de figurinhas, porém, é compartilhado pelo GitHub.
+As coleções ficam salvas neste navegador.
+O catálogo oficial é compartilhado pelo GitHub.
 </div>
 
-<div class="form">
-<h3>👑 Acesso do administrador</h3>
-<p class="muted">
-O administrador precisa de um token do GitHub com permissão
-Contents: Read and write no repositório.
-</p>
-<button onclick="ativarAdmin()">ENTRAR COMO ADM</button>
-</div>
 </section>
 
 <section id="inicio">
+
 <h2>Bem-vindo ao álbum!</h2>
 <p>Abra pacotinhos e descubra seus personagens.</p>
 
@@ -165,9 +237,11 @@ Contents: Read and write no repositório.
 
 <h2>Últimas figurinhas</h2>
 <div class="grid" id="recentes"></div>
+
 </section>
 
 <section id="pacotes">
+
 <h2>🎁 Pacotinhos</h2>
 
 <div class="pack">
@@ -179,57 +253,37 @@ Contents: Read and write no repositório.
 
 <h2>Resultado da abertura</h2>
 <div id="resultado"></div>
+
 </section>
 
 <section id="album">
+
 <h2>📖 Meu álbum</h2>
 <p class="muted">Todas as figurinhas que você já encontrou.</p>
 <div class="grid" id="colecao"></div>
+
 </section>
 
 <section id="repetidas">
+
 <h2>🔁 Figurinhas repetidas</h2>
 <div class="grid" id="duplicadas"></div>
-</section>
 
-<section id="admin">
-<h2>👑 Painel ADM</h2>
-<p class="muted">Administração do catálogo oficial.</p>
-
-<div class="warning">
-A exclusão será salva diretamente no GitHub.
-Quando a operação for concluída, a figurinha deixará de aparecer
-para todos os visitantes que carregarem o catálogo atualizado.
-</div>
-
-<h3>🗂️ Catálogo oficial</h3>
-<div class="grid" id="catalogo"></div>
-
-<button onclick="carregarCatalogo()">🔄 Atualizar catálogo</button>
-<button onclick="sairAdmin()">Sair do modo ADM</button>
 </section>
 
 </main>
 
 <script>
 
-// ======================================
-// CONFIGURAÇÃO DO GITHUB
-// ======================================
+// =====================================
+// CONFIGURAÇÃO
+// =====================================
 
-// ALTERE ESTAS TRÊS INFORMAÇÕES!
+// O arquivo catalogo.json deve ficar
+// na mesma pasta que index.html.
 
-const GITHUB_OWNER = "lost-prince-zip";
-const GITHUB_REPO = "catalogo.json";
-const GITHUB_BRANCH = "main";
+const ARQUIVO_CATALOGO = "./catalogo.json";
 
-const ARQUIVO_CATALOGO = "catalogo.json";
-
-// ======================================
-// DADOS DO SITE
-// ======================================
-
-let catalogoOficial = [];
 let figurinhas = [];
 
 let usuarios = JSON.parse(
@@ -238,73 +292,79 @@ let usuarios = JSON.parse(
 
 let atual = null;
 
-// Token fica somente na memória desta página.
-// Não é gravado no localStorage.
-let tokenAdmin = null;
-
-function guardar(){
- localStorage.setItem("cos_usuarios",JSON.stringify(usuarios));
-}
-
-// ======================================
-// CARREGAR CATÁLOGO DO GITHUB
-// ======================================
+// =====================================
+// CARREGAR CATÁLOGO
+// =====================================
 
 async function carregarCatalogo(){
 
  try{
 
  const resposta = await fetch(
- "./catalogo.json?t="+Date.now(),
+ ARQUIVO_CATALOGO + "?v=" + Date.now(),
  {cache:"no-store"}
  );
 
  if(!resposta.ok){
- throw new Error("Erro ao carregar catalogo.json");
+ throw new Error("Erro HTTP " + resposta.status);
  }
 
- catalogoOficial = await resposta.json();
+ const dados = await resposta.json();
 
- if(!Array.isArray(catalogoOficial)){
- throw new Error("O catálogo precisa ser uma lista JSON.");
+ if(!Array.isArray(dados)){
+ throw new Error("O catálogo precisa ser uma lista.");
  }
 
- catalogoOficial = catalogoOficial.map(f=>({
+ figurinhas = dados.map(f=>({
  ...f,
- raridade: String(f.raridade || "comum").toLowerCase() === "comun"
+ raridade:
+ String(f.raridade || "comum").toLowerCase() === "comun"
  ? "comum"
  : String(f.raridade || "comum").toLowerCase()
  }));
 
- figurinhas = [...catalogoOficial];
+ if(atual){
+ atualizar();
+ }
 
- if(atual) atualizar();
-
- console.log("Catálogo carregado:",figurinhas.length);
+ console.log("Figurinhas carregadas:",figurinhas.length);
 
  }catch(erro){
 
  console.error(erro);
 
+ figurinhas = [];
+
+ document.getElementById("userInfo").textContent =
+ "Erro ao carregar o catálogo.";
+
  alert(
- "Não foi possível carregar o catálogo. Confira o nome catalogo.json e os caminhos das imagens."
+ "Não foi possível carregar catalogo.json. Confira o nome do arquivo e se ele está junto do index.html."
  );
 
  }
+
 }
 
-// ======================================
-// CADASTRO E LOGIN
-// ======================================
+// =====================================
+// CONTAS
+// =====================================
+
+function guardar(){
+ localStorage.setItem(
+ "cos_usuarios",
+ JSON.stringify(usuarios)
+ );
+}
 
 function login(){
 
- const u=document.getElementById("loginUser").value.trim();
- const p=document.getElementById("loginPass").value;
+ const u = document.getElementById("loginUser").value.trim();
+ const p = document.getElementById("loginPass").value;
 
- const conta=usuarios.find(x=>
- x.nome.toLowerCase()===u.toLowerCase() &&
- x.senha===p
+ const conta = usuarios.find(x=>
+ x.nome.toLowerCase() === u.toLowerCase() &&
+ x.senha === p
  );
 
  if(!conta){
@@ -312,151 +372,107 @@ function login(){
  return;
  }
 
- atual=conta;
+ atual = conta;
+
  entrar();
+
 }
 
 function register(){
 
- const nome=document.getElementById("newUser").value.trim();
- const senha=document.getElementById("newPass").value;
+ const nome = document.getElementById("newUser").value.trim();
+ const senha = document.getElementById("newPass").value;
 
  if(!nome || !senha){
  alert("Preencha usuário e senha.");
  return;
  }
 
- if(usuarios.some(x=>x.nome.toLowerCase()===nome.toLowerCase())){
+ if(usuarios.some(x=>
+ x.nome.toLowerCase() === nome.toLowerCase()
+ )){
  alert("Usuário já existe!");
  return;
  }
 
  usuarios.push({
- nome,
- senha,
+ nome:nome,
+ senha:senha,
  inventario:{}
  });
 
  guardar();
 
  alert("Conta criada! Agora faça login.");
+
 }
 
 function entrar(){
 
  document.getElementById("login").classList.remove("active");
+
  document.getElementById("menu").classList.remove("hidden");
 
- document.getElementById("adminButton").classList.add("hidden");
-
- document.getElementById("userInfo").textContent=
- "👤 "+atual.nome;
+ document.getElementById("userInfo").textContent =
+ "👤 " + atual.nome;
 
  show("inicio");
+
 }
 
 function logout(){
 
- atual=null;
- tokenAdmin=null;
+ atual = null;
 
  document.getElementById("menu").classList.add("hidden");
- document.getElementById("adminButton").classList.add("hidden");
 
- document.getElementById("userInfo").textContent=
+ document.getElementById("userInfo").textContent =
  "Você não está conectado.";
 
- document.querySelectorAll("main section")
- .forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll("main section").forEach(s=>{
+ s.classList.remove("active");
+ });
 
  document.getElementById("login").classList.add("active");
+
 }
 
 function show(id){
 
- if(!atual && id!=="admin")return;
+ if(!atual)return;
 
- if(id==="admin" && !tokenAdmin){
- alert("Acesso exclusivo do administrador.");
- return;
- }
-
- document.querySelectorAll("main section")
- .forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll("main section").forEach(s=>{
+ s.classList.remove("active");
+ });
 
  document.getElementById(id).classList.add("active");
 
  atualizar();
+
 }
 
-// ======================================
-// ADMINISTRADOR
-// ======================================
-
-async function ativarAdmin(){
-
- const token=prompt(
- "Cole seu token pessoal do GitHub:"
- );
-
- if(!token)return;
-
- const resposta=await fetch(
- "https://api.github.com/repos/"+
- GITHUB_OWNER+"/"+GITHUB_REPO,
- {
- headers:{
- "Authorization":"Bearer "+token,
- "Accept":"application/vnd.github+json"
- }
- }
- );
-
- if(!resposta.ok){
- alert("Token inválido ou sem acesso ao repositório.");
- return;
- }
-
- tokenAdmin=token;
-
- atual={nome:"Prince",admin:true};
-
- document.getElementById("login").classList.remove("active");
- document.getElementById("menu").classList.remove("hidden");
- document.getElementById("adminButton").classList.remove("hidden");
-
- document.getElementById("userInfo").textContent=
- "👑 Prince — Administrador";
-
- await carregarCatalogo();
-
- show("admin");
-}
-
-function sairAdmin(){
- logout();
-}
-
-// ======================================
+// =====================================
 // INVENTÁRIO
-// ======================================
+// =====================================
 
 function inventario(){
- return atual && !atual.admin ? atual.inventario : {};
+ return atual ? atual.inventario : {};
 }
 
 function salvarInventario(){
 
- if(!atual || atual.admin)return;
+ if(!atual)return;
 
  guardar();
+
 }
 
-// ======================================
+// =====================================
 // CARDS
-// ======================================
+// =====================================
 
 function esc(s){
+
  return String(s).replace(/[&<>"']/g,c=>({
  "&":"&amp;",
  "<":"&lt;",
@@ -464,9 +480,10 @@ function esc(s){
  '"':"&quot;",
  "'":"&#39;"
  }[c]));
+
 }
 
-function criarCard(f,q=0,admin=false){
+function criarCard(f,q=0){
 
  return `
  <div class="card ${esc(f.raridade)}">
@@ -480,50 +497,49 @@ function criarCard(f,q=0,admin=false){
  >
 
  <h3>${esc(f.nome)}</h3>
+
  <p>${esc(f.apelido || "")}</p>
+
  <p>${esc(f.raridade.toUpperCase())}</p>
 
  ${q ? `<p>Quantidade: ${q}</p>` : ""}
 
- ${admin ? `
- <button class="danger"
- onclick="excluir(${Number(f.id)})">
- 🗑️ EXCLUIR
- </button>
- ` : ""}
-
  </div>
  `;
+
 }
 
-// ======================================
+// =====================================
 // ATUALIZAR SITE
-// ======================================
+// =====================================
 
 function atualizar(){
 
  if(!atual)return;
 
- const inv=inventario();
+ const inv = inventario();
 
- const encontrados=figurinhas.filter(
- f=>inv[f.id]>0
+ const encontrados = figurinhas.filter(
+ f=>(inv[f.id] || 0)>0
  ).length;
 
- const repetidas=figurinhas.reduce(
- (a,f)=>a+Math.max(0,(inv[f.id]||0)-1),0
+ const repetidas = figurinhas.reduce(
+ (a,f)=>a+Math.max(0,(inv[f.id] || 0)-1),
+ 0
  );
 
- document.getElementById("total").textContent=encontrados;
+ document.getElementById("total").textContent =
+ encontrados;
 
- document.getElementById("disponiveis").textContent=
- figurinhas.length-encontrados;
+ document.getElementById("disponiveis").textContent =
+ Math.max(0,figurinhas.length-encontrados);
 
- document.getElementById("reps").textContent=repetidas;
+ document.getElementById("reps").textContent =
+ repetidas;
 
- document.getElementById("colecao").innerHTML=
+ document.getElementById("colecao").innerHTML =
  figurinhas.map(f=>
- inv[f.id]>0
+ (inv[f.id] || 0)>0
  ? criarCard(f,inv[f.id])
  : `
  <div class="card">
@@ -537,183 +553,60 @@ function atualizar(){
  `
  ).join("");
 
- document.getElementById("duplicadas").innerHTML=
- figurinhas.filter(f=>(inv[f.id]||0)>1)
+ document.getElementById("duplicadas").innerHTML =
+ figurinhas.filter(f=>(inv[f.id] || 0)>1)
  .map(f=>criarCard(f,inv[f.id]))
  .join("") || "<p>Nenhuma repetida ainda!</p>";
 
- document.getElementById("recentes").innerHTML=
- figurinhas.filter(f=>inv[f.id]>0)
+ document.getElementById("recentes").innerHTML =
+ figurinhas.filter(f=>(inv[f.id] || 0)>0)
  .slice(-3)
  .map(f=>criarCard(f,inv[f.id]))
  .join("") || "<p>Abra seu primeiro pacote!</p>";
 
- if(atual.admin){
-
- document.getElementById("catalogo").innerHTML=
- figurinhas.map(f=>criarCard(f,0,true)).join("");
-
- }
 }
 
-// ======================================
-// ABRIR PACOTINHO
-// ======================================
+// =====================================
+// PACOTINHOS
+// =====================================
 
 function abrirPacote(){
 
- if(atual.admin){
- alert("Entre com uma conta de integrante para abrir pacotes.");
- return;
- }
-
  if(!figurinhas.length){
- alert("Não existem figurinhas no catálogo.");
+ alert("O catálogo está vazio ou não foi carregado.");
  return;
  }
 
- const resultado=document.getElementById("resultado");
+ const resultado = document.getElementById("resultado");
 
- resultado.innerHTML="";
+ resultado.innerHTML = "";
 
  for(let i=0;i<3;i++){
 
- const f=figurinhas[
+ const f = figurinhas[
  Math.floor(Math.random()*figurinhas.length)
  ];
 
- atual.inventario[f.id]=
- (atual.inventario[f.id]||0)+1;
+ atual.inventario[f.id] =
+ (atual.inventario[f.id] || 0)+1;
 
- resultado.innerHTML+=criarCard(f);
+ resultado.innerHTML += criarCard(f);
+
  }
 
  salvarInventario();
+
  atualizar();
-}
-
-// ======================================
-// EXCLUIR FIGURINHA PARA TODOS
-// ======================================
-
-async function excluir(id){
-
- if(!tokenAdmin || !atual?.admin)return;
-
- const figurinha=figurinhas.find(f=>f.id===id);
-
- if(!figurinha)return;
-
- if(!confirm(
- "Tem certeza que deseja excluir "+figurinha.nome+
- " do catálogo oficial para TODOS?"
- ))return;
-
- try{
-
- const api=
- "https://api.github.com/repos/"+
- GITHUB_OWNER+"/"+GITHUB_REPO+
- "/contents/"+ARQUIVO_CATALOGO;
-
- // Buscar versão atual do arquivo e seu SHA
-
- const leitura=await fetch(
- api+"?ref="+encodeURIComponent(GITHUB_BRANCH),
- {
- headers:{
- "Authorization":"Bearer "+tokenAdmin,
- "Accept":"application/vnd.github+json"
- }
- }
- );
-
- if(!leitura.ok){
- throw new Error("Não foi possível acessar o catálogo no GitHub.");
- }
-
- const arquivo=await leitura.json();
-
- // Ler o catálogo diretamente do GitHub
-
- const conteudo=atob(arquivo.content.replace(/\s/g,""));
-
- const bytes=Uint8Array.from(
- conteudo,c=>c.charCodeAt(0)
- );
-
- const json=new TextDecoder().decode(bytes);
-
- const lista=JSON.parse(json);
-
- const novaLista=lista.filter(
- f=>Number(f.id)!==Number(id)
- );
-
- if(novaLista.length===lista.length){
- throw new Error("Figurinha não encontrada no arquivo.");
- }
-
- const novoConteudo=JSON.stringify(
- novaLista,null,2
- );
-
- const codificado=btoa(
- Array.from(
- new TextEncoder().encode(novoConteudo),
- b=>String.fromCharCode(b)
- ).join("")
- );
-
- // Salvar novo catálogo no GitHub
-
- const gravacao=await fetch(api,{
- method:"PUT",
-
- headers:{
- "Authorization":"Bearer "+tokenAdmin,
- "Accept":"application/vnd.github+json",
- "Content-Type":"application/json"
- },
-
- body:JSON.stringify({
- message:"Excluir figurinha "+figurinha.nome+" do catálogo",
- content:codificado,
- sha:arquivo.sha,
- branch:GITHUB_BRANCH
- })
-
- });
-
- if(!gravacao.ok){
-
- const erro=await gravacao.json();
-
- throw new Error(erro.message || "Erro ao salvar no GitHub.");
- }
-
- alert(
- "Figurinha excluída do catálogo oficial! Ela não aparecerá mais para os integrantes após a atualização."
- );
-
- await carregarCatalogo();
-
- }catch(erro){
-
- console.error(erro);
-
- alert("Não foi possível excluir: "+erro.message);
-
- }
 
 }
 
-// ======================================
-// INICIAR
-// ======================================
+// =====================================
+// INICIALIZAÇÃO
+// =====================================
 
 carregarCatalogo();
 
 </script>
+
 </body>
 </html>
