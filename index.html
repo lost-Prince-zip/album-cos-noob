@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum de Figurinhas do Cos Noob</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#171326;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#292044;padding:22px 15px;
+ text-align:center;border-bottom:3px solid #facc15;
+}
+h1{color:#facc15;margin:5px;font-size:25px}
+header p{color:#ddd;margin-bottom:0}
+nav{
+ display:flex;overflow-x:auto;gap:8px;padding:12px;
+ background:#211a35;
+}
+button{
+ border:0;border-radius:10px;padding:12px;
+ background:#facc15;color:#21152d;
+ font-weight:bold;cursor:pointer;
+}
+nav button{white-space:nowrap}
+main{padding:18px;max-width:700px;margin:auto}
+.pagina{display:none}
+.pagina.ativa{display:block}
+h2{color:#facc15}
+.cartas{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.carta{
+ background:#302747;border:2px solid #8065a8;
+ border-radius:15px;padding:10px;text-align:center;
+}
+.foto{
+ height:105px;background:#44345f;
+ border-radius:10px;display:flex;
+ align-items:center;justify-content:center;
+ font-size:48px;
+}
+.carta h3{margin:10px 0 5px}
+.carta small{color:#facc15}
+.destaque{
+ background:#302747;padding:20px;border-radius:15px;
+ text-align:center;margin-bottom:20px;
+}
+.numero{font-size:35px;color:#facc15;font-weight:bold}
+.pacote{
+ background:#facc15;color:#251834;
+ padding:20px;border-radius:15px;text-align:center;
+ margin:15px 0;
+}
+footer{text-align:center;color:#aaa;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🤡 ÁLBUM DO COS NOOB</h1>
+<p>O álbum mais vergonhoso do grupo!</p>
+</header>
+
+<nav>
+<button onclick="abrir('inicio')">🏠 Início</button>
+<button onclick="abrir('album')">📖 Meu álbum</button>
+<button onclick="abrir('pacotes')">🎁 Pacotinhos</button>
+<button onclick="abrir('repetidas')">🔁 Repetidas</button>
+</nav>
+
+<main>
+<section id="inicio" class="pagina ativa">
+<div class="destaque">
+<h2>Bem-vindo ao Cos Noob!</h2>
+<p>Complete o álbum e colecione os maiores micos.</p>
+<div class="numero" id="progresso">0/6</div>
+<p>Figurinhas diferentes encontradas</p>
+</div>
+<h2>🏆 Sua coleção</h2>
+<p>Abra pacotinhos para descobrir suas figurinhas!</p>
+</section>
+
+<section id="album" class="pagina">
+<h2>📖 Meu álbum</h2>
+<div class="cartas" id="colecao"></div>
+</section>
+
+<section id="pacotes" class="pagina">
+<h2>🎁 Pacotinhos</h2>
+<div class="pacote">
+<div style="font-size:50px">🎁</div>
+<h3>Pacote do Cos Noob</h3>
+<p>Contém 3 figurinhas aleatórias!</p>
+<button onclick="abrirPacote()">ABRIR PACOTINHO</button>
+</div>
+<p id="resultado"></p>
+</section>
+
+<section id="repetidas" class="pagina">
+<h2>🔁 Figurinhas repetidas</h2>
+<div id="listaRepetidas"></div>
+</section>
+</main>
+
+<footer>Feito para os noobs do grupo 😂</footer>
+
+<script>
+const figurinhas=[
+ {nome:"O Cos Noob",emoji:"🤡",raridade:"Comum"},
+ {nome:"O Chorão",emoji:"😭",raridade:"Comum"},
+ {nome:"O Desesperado",emoji:"😱",raridade:"Rara"},
+ {nome:"O Lendário",emoji:"👑",raridade:"Lendária"},
+ {nome:"O Dorminhoco",emoji:"😴",raridade:"Rara"},
+ {nome:"O Sem Noção",emoji:"🤪",raridade:"Épica"}
+];
+
+let quantidade=JSON.parse(localStorage.getItem("cosNoob"))||{};
+
+function salvar(){
+ localStorage.setItem("cosNoob",JSON.stringify(quantidade));
+}
+
+function abrir(id){
+ document.querySelectorAll(".pagina").forEach(p=>p.classList.remove("ativa"));
+ document.getElementById(id).classList.add("ativa");
+ atualizar();
+}
+
+function abrirPacote(){
+ let sorteadas=[];
+ for(let i=0;i<3;i++){
+  let f=figurinhas[Math.floor(Math.random()*figurinhas.length)];
+  quantidade[f.nome]=(quantidade[f.nome]||0)+1;
+  sorteadas.push(f.emoji+" "+f.nome);
+ }
+ salvar();
+ document.getElementById("resultado").innerHTML=
+ "<h3>Você tirou:</h3>"+sorteadas.join("<br>");
+ atualizar();
+}
+
+function atualizar(){
+ let diferentes=0;
+ let cartas="";
+ let repetidas="";
+ figurinhas.forEach(f=>{
+  let qtd=quantidade[f.nome]||0;
+  if(qtd>0){
+   diferentes++;
+   cartas+=`<div class="carta"><div class="foto">${f.emoji}</div><h3>${f.nome}</h3><small>${f.raridade}</small><p>Quantidade: ${qtd}</p></div>`;
+  }else{
+   cartas+=`<div class="carta"><div class="foto">❔</div><h3>???</h3><small>Não encontrada</small></div>`;
+  }
+  if(qtd>1){
+   repetidas+=`<p>${f.emoji} ${f.nome}: ${qtd-1} repetida(s)</p>`;
+  }
+ });
+ document.getElementById("colecao").innerHTML=cartas;
+ document.getElementById("listaRepetidas").innerHTML=repetidas||"Você ainda não tem repetidas!";
+ document.getElementById("progresso").innerText=diferentes+"/6";
+}
+atualizar();
+</script>
+</body>
+</html>
