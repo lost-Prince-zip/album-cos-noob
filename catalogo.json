@@ -69,5 +69,54 @@
     "apelido": "se fudeu :D",
     "raridade": "rara",
     "imagem": "figurinhas/ana Maria Braga golpe crítico.png"
+  },
+  {
+    "id": 11,
+    "nome": "neige gag",
+    "apelido": "qq vc fez paar ele estar tao gag?",
+    "raridade": "comum",
+    "imagem": "figurinhas/neige gag.png"
+  },
+  {
+    "id": 12,
+    "nome": "sei di nada",
+    "apelido": "ou sera que não?",
+    "raridade": "comum",
+    "imagem": "figurinhas/sei di nada.png"
+  },
+  {
+    "id": 13,
+    "nome": "Ana Maria Braga traumatizada",
+    "apelido": "a beleza intacta pelo menos",
+    "raridade": "comum",
+    "imagem": "figurinhas/Ana Maria Braga traumatizada.png"
+  },
+  {
+    "id": 14,
+    "nome": "HATSUNE MIKU",
+    "apelido": "hatsune mikuu sou teu fannn",
+    "raridade": "rara",
+    "imagem": "figurinhas/HATSUNE MIKU.png"
+  },
+  {
+    "id": 15,
+    "nome": "kalim careca gag tambem",
+    "apelido": "sombrancelha da mc mirella",
+    "raridade": "comum",
+    "imagem": "figurinhas/kalim careca gag tambem.png"
+  },
+  {
+    "id": 16,
+    "nome": "idia da bienal",
+    "apelido": "QUE ISSO IDIA",
+    "raridade": "rara",
+    "imagem": "figurinhas/idia da bienal.png"
+  },
+  {
+    "id": 17,
+    "nome": "idia Ghostface",
+    "apelido": "qui medu",
+    "raridade": "lendária",
+    "imagem": "figurinhas/idia Ghostface.png"
   }
 ]
