@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,168 +7,39 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#090d19;
- color:white;
- font-family:Arial,sans-serif;
-}
-
-header{
- text-align:center;
- padding:25px 15px;
- background:linear-gradient(135deg,#172b54,#111827);
- border-bottom:2px solid #36d9ff;
-}
-
+body{margin:0;background:#090d19;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 15px;background:linear-gradient(135deg,#172b54,#111827);border-bottom:2px solid #36d9ff}
 header h1{color:#45dcff;margin:0}
-
-nav{
- display:flex;
- flex-wrap:wrap;
- justify-content:center;
- gap:8px;
- padding:14px;
- background:#10182b;
- position:sticky;
- top:0;
- z-index:5;
-}
-
-button{
- background:#193454;
- color:white;
- border:1px solid #38cfff;
- border-radius:10px;
- padding:12px 16px;
- cursor:pointer;
- font-weight:bold;
-}
-
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:#10182b;position:sticky;top:0;z-index:5}
+button{background:#193454;color:white;border:1px solid #38cfff;border-radius:10px;padding:12px 16px;cursor:pointer;font-weight:bold}
 button:hover{background:#23628c}
-
-main{
- max-width:1100px;
- margin:auto;
- padding:20px;
-}
-
+main{max-width:1100px;margin:auto;padding:20px}
 section{display:none}
 section.active{display:block}
-
-input{
- width:100%;
- padding:12px;
- margin:7px 0 14px;
- background:#101a2c;
- color:white;
- border:1px solid #405574;
- border-radius:8px;
-}
-
-.form,.stat,.card{
- background:#151f35;
- border-radius:14px;
- padding:15px;
-}
-
+input{width:100%;padding:12px;margin:7px 0 14px;background:#101a2c;color:white;border:1px solid #405574;border-radius:8px}
+.form,.stat,.card{background:#151f35;border-radius:14px;padding:15px}
 .form{margin-top:18px}
-
-.stats{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- margin:20px 0;
-}
-
-.stat{
- flex:1;
- min-width:120px;
- text-align:center;
-}
-
-.stat strong{
- display:block;
- font-size:25px;
- color:#43dcff;
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
- gap:15px;
- margin-top:20px;
-}
-
-.card{
- text-align:center;
- border:1px solid #344665;
- overflow:hidden;
-}
-
-.card img{
- width:100%;
- aspect-ratio:3/4;
- object-fit:cover;
- border-radius:9px;
- background:#25334d;
-}
-
-.card h3{font-size:15px;margin:10px 0 5px}
-.card p{font-size:12px;color:#b8c6df}
-
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.stat{flex:1;min-width:120px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#43dcff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:15px;margin-top:20px}
+.card{text-align:center;border:1px solid #344665;overflow:hidden}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;background:#25334d}
+.card h3{font-size:15px;margin:10px 0 5px;overflow-wrap:anywhere}
+.card p{font-size:12px;color:#b8c6df;overflow-wrap:anywhere}
 .comum{border-color:#9ba8b8}
 .rara{border-color:#32d9ff;box-shadow:0 0 9px #32d9ff55}
 .epica{border-color:#bb72ff;box-shadow:0 0 12px #bb72ff66}
 .lendaria{border-color:#ffbd37;box-shadow:0 0 15px #ffbd3777}
-
-.pack{
- background:linear-gradient(145deg,#173e6a,#30165b);
- padding:25px;
- border-radius:18px;
- text-align:center;
- border:2px solid #41d9ff;
-}
-
+.pack{background:linear-gradient(145deg,#173e6a,#30165b);padding:25px;border-radius:18px;text-align:center;border:2px solid #41d9ff}
 .emoji{font-size:65px}
-
-#resultado{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin-top:20px;
-}
-
+#resultado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .muted{color:#9eabc3;font-size:13px}
-
-.warning{
- background:#493b1d;
- border:1px solid #b98c35;
- padding:12px;
- border-radius:10px;
- font-size:13px;
-}
-
-.success{
- background:#153b31;
- border:1px solid #35c99b;
- padding:12px;
- border-radius:10px;
- font-size:13px;
-}
-
-#userInfo{
- color:#9fdfff;
- text-align:center;
- padding:8px;
-}
-
+.warning{background:#493b1d;border:1px solid #b98c35;padding:12px;border-radius:10px;font-size:13px}
+.success{background:#153b31;border:1px solid #35c99b;padding:12px;border-radius:10px;font-size:13px}
+#userInfo{color:#9fdfff;text-align:center;padding:8px}
 .hidden{display:none!important}
-
-@media(max-width:500px){
- #resultado{grid-template-columns:repeat(2,1fr)}
-}
+@media(max-width:500px){#resultado{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 
@@ -185,6 +55,7 @@ input{
 <button onclick="show('inicio')">Início</button>
 <button onclick="show('pacotes')">Pacotinhos</button>
 <button onclick="show('album')">Meu álbum</button>
+<button onclick="show('lojinha')">🛍️ Lojinha</button>
 <button onclick="show('repetidas')">Repetidas</button>
 <button onclick="logout()">Sair</button>
 </nav>
@@ -192,48 +63,33 @@ input{
 <main>
 
 <section id="login" class="active">
-
 <h2>🔐 Entrar no álbum</h2>
-
-<div id="statusCatalogo" class="warning">
-Carregando catálogo...
-</div>
+<div id="statusCatalogo" class="warning">Carregando catálogo...</div>
 
 <div class="form">
 <label>Usuário</label>
 <input id="loginUser" placeholder="Seu usuário">
-
 <label>Senha</label>
 <input id="loginPass" type="password" placeholder="Sua senha">
-
 <button onclick="login()">ENTRAR</button>
 </div>
 
 <div class="form">
-<h3>👥 Criar conta de integrante</h3>
-<p class="muted">Crie sua conta para ter seu álbum.</p>
-
+<h3>👥 Criar conta</h3>
 <input id="newUser" placeholder="Escolha um usuário">
 <input id="newPass" type="password" placeholder="Escolha uma senha">
-
 <button onclick="register()">CRIAR CONTA</button>
 </div>
 
 <div class="warning">
-As coleções ficam salvas neste navegador.
-O catálogo oficial é compartilhado pelo GitHub.
+As coleções ficam salvas neste navegador. O catálogo é carregado pelo GitHub.
 </div>
-
 </section>
 
 <section id="inicio">
-
 <h2>Bem-vindo ao álbum!</h2>
 <p>Abra pacotinhos e descubra seus personagens.</p>
-
-<div id="statusCatalogoInicio" class="success">
-Carregando catálogo...
-</div>
+<div id="statusCatalogoInicio" class="success">Carregando catálogo...</div>
 
 <div class="stats">
 <div class="stat">Colecionadas<strong id="total">0</strong></div>
@@ -242,541 +98,588 @@ Carregando catálogo...
 </div>
 
 <button onclick="show('pacotes')">🎁 Abrir pacotinho</button>
-
-<h2>Últimas figurinhas</h2>
+<h2>Figurinhas encontradas</h2>
 <div class="grid" id="recentes"></div>
-
 </section>
 
 <section id="pacotes">
-
 <h2>🎁 Pacotinhos</h2>
-
 <div class="pack">
 <div class="emoji">🎁</div>
 <h2>Pacote Cos Noob</h2>
 <p>Descubra 3 figurinhas aleatórias!</p>
 <button onclick="abrirPacote()">ABRIR PACOTINHO</button>
 </div>
-
 <h2>Resultado da abertura</h2>
 <div id="resultado"></div>
-
 </section>
 
 <section id="album">
-
 <h2>📖 Meu álbum</h2>
-<p class="muted">Todas as figurinhas que você já encontrou.</p>
+<p class="muted">Todas as figurinhas da coleção.</p>
 <div class="grid" id="colecao"></div>
+</section>
 
+<section id="lojinha">
+<h2>🛍️ Lojinha</h2>
+<div class="stats">
+<div class="stat">Saldo de créditos<strong id="saldoLoja">0</strong></div>
+</div>
+<div class="warning">
+Use seus créditos para comprar figurinhas. O catálogo da loja acompanha o catálogo do GitHub.
+</div>
+<div class="grid" id="catalogoLoja"></div>
 </section>
 
 <section id="repetidas">
-
 <h2>🔁 Figurinhas repetidas</h2>
 <div class="grid" id="duplicadas"></div>
-
 </section>
 
 </main>
 
 <script>
+"use strict";
 
-// =====================================
-// CONFIGURAÇÃO DO CATÁLOGO
-// =====================================
-
-// Endereço direto do catálogo no GitHub.
-// Assim não depende da pasta em que o site está.
-
+// Catálogo oficial no GitHub
 const ARQUIVO_CATALOGO =
 "https://raw.githubusercontent.com/lost-prince-zip/album-cos-noob/main/catalogo.json";
 
 const ARQUIVO_ALTERNATIVO = "./catalogo.json";
 
-let figurinhas = [];
+// Mantém a chave usada pelas contas anteriores.
+const CHAVE_USUARIOS = "cos_usuarios";
 
-let usuarios = JSON.parse(
- localStorage.getItem("cos_usuarios") || "[]"
-);
-
+let usuarios = [];
 let atual = null;
+let figurinhas = [];
+let catalogoCarregado = false;
 
-// =====================================
-// MENSAGENS DO CATÁLOGO
-// =====================================
+// Preços e valores das repetidas
+const VALORES_FIGURINHAS = {
+  comum: 5,
+  rara: 50,
+  epica: 200,
+  lendaria: 500
+};
 
-function mostrarStatus(mensagem, sucesso){
+// ------------------------------------
+// ARMAZENAMENTO
+// ------------------------------------
 
- const elementos = [
-  document.getElementById("statusCatalogo"),
-  document.getElementById("statusCatalogoInicio")
- ];
-
- elementos.forEach(el=>{
-  if(!el)return;
-
-  el.textContent = mensagem;
-  el.className = sucesso ? "success" : "warning";
- });
-
-}
-
-// =====================================
-// LER E CORRIGIR JSON
-// =====================================
-
-function interpretarCatalogo(texto){
-
- try{
-
-  return JSON.parse(texto);
-
- }catch(erro){
-
-  console.warn("Tentando corrigir o final do JSON...");
-
-  // Corrige o erro específico do catálogo atual:
-  // um [ solto no final, no lugar do fechamento
-  // do último objeto e da lista.
-
-  const corrigido = texto.replace(
-   /\s*\[\s*$/,
-   "\n  }\n]"
-  );
-
-  if(corrigido === texto){
-   throw erro;
-  }
-
-  return JSON.parse(corrigido);
-
- }
-
-}
-
-// =====================================
-// CARREGAR CATÁLOGO
-// =====================================
-
-async function carregarCatalogo(){
-
- mostrarStatus("⏳ Carregando figurinhas do GitHub...",false);
-
- let ultimoErro = null;
-
- const fontes = [
-  ARQUIVO_CATALOGO,
-  ARQUIVO_ALTERNATIVO
- ];
-
- for(const fonte of fontes){
-
+function carregarUsuariosSalvos(){
   try{
+    const dados = localStorage.getItem(CHAVE_USUARIOS);
 
-   const resposta = await fetch(
-    fonte + "?v=" + Date.now(),
-    {cache:"no-store"}
-   );
+    if(!dados)return [];
 
-   if(!resposta.ok){
-    throw new Error("Erro HTTP " + resposta.status);
-   }
+    const lista = JSON.parse(dados);
 
-   const texto = await resposta.text();
+    if(!Array.isArray(lista))return [];
 
-   const dados = interpretarCatalogo(texto);
-
-   if(!Array.isArray(dados)){
-    throw new Error("O catálogo precisa ser uma lista.");
-   }
-
-   const ids = new Set();
-
-   const novasFigurinhas = dados.map(f=>{
-
-    if(
-     f.id === undefined ||
-     f.id === null ||
-     String(f.id).trim() === ""
-    ){
-     throw new Error("Uma figurinha está sem ID.");
-    }
-
-    const id = String(f.id);
-
-    if(ids.has(id)){
-     throw new Error("ID duplicado: " + id);
-    }
-
-    ids.add(id);
-
-    let raridade = String(
-     f.raridade || "comum"
-    ).toLowerCase();
-
-    if(raridade === "comun"){
-     raridade = "comum";
-    }
-
-    return {
-     ...f,
-     id:id,
-     nome:String(f.nome || "Sem nome"),
-     apelido:String(f.apelido || ""),
-     imagem:String(f.imagem || ""),
-     raridade:raridade
-    };
-
-   });
-
-   figurinhas = novasFigurinhas;
-
-   mostrarStatus(
-    "✅ Catálogo carregado! " +
-    figurinhas.length +
-    " figurinhas disponíveis.",
-    true
-   );
-
-   console.log(
-    "Catálogo carregado:",
-    figurinhas
-   );
-
-   if(atual){
-    atualizar();
-   }
-
-   return;
+    return lista.filter(u =>
+      u &&
+      typeof u.nome === "string" &&
+      typeof u.senha === "string" &&
+      u.inventario &&
+      typeof u.inventario === "object" &&
+      !Array.isArray(u.inventario)
+    );
 
   }catch(erro){
-
-   console.error("Falha na fonte:",fonte,erro);
-
-   ultimoErro = erro;
-
+    console.error("Erro ao carregar contas:",erro);
+    alert("Não foi possível ler as contas salvas neste navegador.");
+    return [];
   }
-
- }
-
- figurinhas = [];
-
- mostrarStatus(
-  "❌ Não foi possível carregar o catálogo. " +
-  (ultimoErro ? ultimoErro.message : ""),
-  false
- );
-
- console.error("Erro definitivo:",ultimoErro);
-
 }
-
-// =====================================
-// CONTAS
-// =====================================
 
 function guardar(){
-
- localStorage.setItem(
-  "cos_usuarios",
-  JSON.stringify(usuarios)
- );
-
+  try{
+    localStorage.setItem(CHAVE_USUARIOS,JSON.stringify(usuarios));
+    return true;
+  }catch(erro){
+    console.error("Erro ao salvar:",erro);
+    alert("Não foi possível salvar. O armazenamento do navegador pode estar cheio.");
+    return false;
+  }
 }
 
-function login(){
-
- const u = document.getElementById("loginUser").value.trim();
- const p = document.getElementById("loginPass").value;
-
- const conta = usuarios.find(x=>
-  x.nome.toLowerCase() === u.toLowerCase() &&
-  x.senha === p
- );
-
- if(!conta){
-  alert("Usuário ou senha incorretos!");
-  return;
- }
-
- atual = conta;
-
- if(!atual.inventario){
-  atual.inventario = {};
- }
-
- entrar();
-
-}
-
-function register(){
-
- const nome = document.getElementById("newUser").value.trim();
- const senha = document.getElementById("newPass").value;
-
- if(!nome || !senha){
-  alert("Preencha usuário e senha.");
-  return;
- }
-
- if(usuarios.some(x=>
-  x.nome.toLowerCase() === nome.toLowerCase()
- )){
-  alert("Usuário já existe!");
-  return;
- }
-
- usuarios.push({
-  nome:nome,
-  senha:senha,
-  inventario:{}
- });
-
- guardar();
-
- alert("Conta criada! Agora faça login.");
-
-}
-
-function entrar(){
-
- document.getElementById("login").classList.remove("active");
-
- document.getElementById("menu").classList.remove("hidden");
-
- document.getElementById("userInfo").textContent =
-  "👤 " + atual.nome;
-
- show("inicio");
-
-}
-
-function logout(){
-
- atual = null;
-
- document.getElementById("menu").classList.add("hidden");
-
- document.getElementById("userInfo").textContent =
-  "Você não está conectado.";
-
- document.querySelectorAll("main section").forEach(s=>{
-  s.classList.remove("active");
- });
-
- document.getElementById("login").classList.add("active");
-
-}
-
-function show(id){
-
- if(!atual)return;
-
- document.querySelectorAll("main section").forEach(s=>{
-  s.classList.remove("active");
- });
-
- document.getElementById(id).classList.add("active");
-
- atualizar();
-
-}
-
-// =====================================
-// INVENTÁRIO
-// =====================================
+usuarios = carregarUsuariosSalvos();
 
 function inventario(){
-
- return atual ? atual.inventario : {};
-
+  return atual ? atual.inventario : {};
 }
 
 function salvarInventario(){
-
- if(!atual)return;
-
- guardar();
-
+  if(!atual)return;
+  guardar();
 }
 
-// =====================================
-// SEGURANÇA DE TEXTO
-// =====================================
+// ------------------------------------
+// CATÁLOGO
+// ------------------------------------
 
-function esc(s){
-
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-
-}
-
-// =====================================
-// CARDS
-// =====================================
-
-function criarCard(f,q=0){
-
- const raridades = [
-  "comum",
-  "rara",
-  "epica",
-  "lendaria"
- ];
-
- const raridade = raridades.includes(f.raridade)
-  ? f.raridade
-  : "comum";
-
- return `
- <div class="card ${raridade}">
-
-  <img
-   src="${esc(f.imagem)}"
-   alt="${esc(f.nome)}"
-   loading="lazy"
-   onerror="this.style.display='none';
-   this.insertAdjacentHTML('afterend','<p>Imagem não encontrada</p>')"
-  >
-
-  <h3>${esc(f.nome)}</h3>
-
-  <p>${esc(f.apelido || "")}</p>
-
-  <p>${esc(raridade.toUpperCase())}</p>
-
-  ${q ? `<p>Quantidade: ${q}</p>` : ""}
-
- </div>
- `;
-
-}
-
-// =====================================
-// ATUALIZAR SITE
-// =====================================
-
-function atualizar(){
-
- if(!atual)return;
-
- const inv = inventario();
-
- const encontrados = figurinhas.filter(
-  f=>(Number(inv[f.id]) || 0)>0
- ).length;
-
- const repetidas = figurinhas.reduce(
-  (a,f)=>a+Math.max(
-   0,
-   (Number(inv[f.id]) || 0)-1
-  ),
-  0
- );
-
- document.getElementById("total").textContent =
-  encontrados;
-
- document.getElementById("disponiveis").textContent =
-  Math.max(0,figurinhas.length-encontrados);
-
- document.getElementById("reps").textContent =
-  repetidas;
-
- // MEU ÁLBUM
-
- document.getElementById("colecao").innerHTML =
-  figurinhas.map(f=>
-   (Number(inv[f.id]) || 0)>0
-   ? criarCard(f,Number(inv[f.id]))
-   : `
-    <div class="card">
-     <div style="
-      aspect-ratio:3/4;
-      display:grid;
-      place-items:center;
-      font-size:55px;
-      background:#26344c
-     ">
-      ❔
-     </div>
-     <h3>Figurinha misteriosa</h3>
-     <p>Ainda não encontrada</p>
-    </div>
-   `
-  ).join("");
-
- // REPETIDAS
-
- document.getElementById("duplicadas").innerHTML =
-  figurinhas
-   .filter(f=>(Number(inv[f.id]) || 0)>1)
-   .map(f=>criarCard(f,Number(inv[f.id])))
-   .join("") || "<p>Nenhuma repetida ainda!</p>";
-
- // RECENTES
-
- document.getElementById("recentes").innerHTML =
-  figurinhas
-   .filter(f=>(Number(inv[f.id]) || 0)>0)
-   .slice(-3)
-   .map(f=>criarCard(f,Number(inv[f.id])))
-   .join("") || "<p>Abra seu primeiro pacote!</p>";
-
-}
-
-// =====================================
-// PACOTINHOS
-// =====================================
-
-function abrirPacote(){
-
- if(!atual){
-  alert("Faça login primeiro!");
-  return;
- }
-
- if(!figurinhas.length){
-  alert("O catálogo ainda não foi carregado!");
-  return;
- }
-
- const resultado = document.getElementById("resultado");
-
- resultado.innerHTML = "";
-
- for(let i=0;i<3;i++){
-
-  const f = figurinhas[
-   Math.floor(Math.random()*figurinhas.length)
+function mostrarStatus(mensagem,sucesso){
+  const elementos = [
+    document.getElementById("statusCatalogo"),
+    document.getElementById("statusCatalogoInicio")
   ];
 
-  atual.inventario[f.id] =
-   (Number(atual.inventario[f.id]) || 0)+1;
-
-  resultado.innerHTML += criarCard(f);
-
- }
-
- salvarInventario();
-
- atualizar();
-
+  elementos.forEach(el=>{
+    if(!el)return;
+    el.textContent = mensagem;
+    el.className = sucesso ? "success" : "warning";
+  });
 }
 
-// =====================================
+function normalizarRaridade(valor){
+  let raridade = String(valor || "comum").toLowerCase();
+
+  if(raridade === "comun")raridade = "comum";
+  if(raridade === "epic")raridade = "epica";
+  if(raridade === "legendary")raridade = "lendaria";
+
+  if(!Object.prototype.hasOwnProperty.call(VALORES_FIGURINHAS,raridade)){
+    raridade = "comum";
+  }
+
+  return raridade;
+}
+
+async function carregarCatalogo(){
+  mostrarStatus("⏳ Carregando catálogo do GitHub...",false);
+
+  let ultimoErro = null;
+
+  for(const fonte of [ARQUIVO_CATALOGO,ARQUIVO_ALTERNATIVO]){
+    try{
+      const resposta = await fetch(
+        fonte + "?v=" + Date.now(),
+        {cache:"no-store"}
+      );
+
+      if(!resposta.ok){
+        throw new Error("Erro HTTP " + resposta.status);
+      }
+
+      const dados = JSON.parse(await resposta.text());
+
+      if(!Array.isArray(dados)){
+        throw new Error("O catálogo precisa ser uma lista.");
+      }
+
+      const ids = new Set();
+
+      const catalogoNovo = dados.map(f=>{
+        if(!f || f.id === undefined || f.id === null){
+          throw new Error("Uma figurinha está sem ID.");
+        }
+
+        const id = String(f.id);
+
+        if(!id.trim()){
+          throw new Error("Uma figurinha está com ID vazio.");
+        }
+
+        if(ids.has(id)){
+          throw new Error("ID duplicado: " + id);
+        }
+
+        ids.add(id);
+
+        return {
+          id,
+          nome: String(f.nome || "Sem nome"),
+          apelido: String(f.apelido || ""),
+          imagem: String(f.imagem || ""),
+          raridade: normalizarRaridade(f.raridade)
+        };
+      });
+
+      // Só substitui o catálogo após validar tudo.
+      figurinhas = catalogoNovo;
+      catalogoCarregado = true;
+
+      mostrarStatus(
+        "✅ Catálogo carregado! " + figurinhas.length + " figurinhas.",
+        true
+      );
+
+      if(atual)atualizar();
+
+      return;
+
+    }catch(erro){
+      console.error("Falha ao carregar:",fonte,erro);
+      ultimoErro = erro;
+    }
+  }
+
+  catalogoCarregado = false;
+
+  mostrarStatus(
+    "❌ Não foi possível carregar o catálogo. " +
+    (ultimoErro ? ultimoErro.message : ""),
+    false
+  );
+}
+
+// ------------------------------------
+// CONTAS
+// ------------------------------------
+
+function login(){
+  const nome = document.getElementById("loginUser").value.trim();
+  const senha = document.getElementById("loginPass").value;
+
+  const conta = usuarios.find(u =>
+    u.nome.toLowerCase() === nome.toLowerCase() &&
+    u.senha === senha
+  );
+
+  if(!conta){
+    alert("Usuário ou senha incorretos!");
+    return;
+  }
+
+  atual = conta;
+
+  // Compatibilidade com inventários antigos.
+  if(!atual.inventario ||
+     typeof atual.inventario !== "object" ||
+     Array.isArray(atual.inventario)){
+    atual.inventario = {};
+  }
+
+  entrar();
+}
+
+function register(){
+  const nome = document.getElementById("newUser").value.trim();
+  const senha = document.getElementById("newPass").value;
+
+  if(!nome || !senha){
+    alert("Preencha usuário e senha.");
+    return;
+  }
+
+  if(usuarios.some(u => u.nome.toLowerCase() === nome.toLowerCase())){
+    alert("Esse usuário já existe!");
+    return;
+  }
+
+  usuarios.push({
+    nome,
+    senha,
+    inventario:{},
+    lojinhaSaldo:0,
+    lojinhaInicializada:false
+  });
+
+  if(!guardar()){
+    usuarios.pop();
+    return;
+  }
+
+  alert("Conta criada! Agora faça login.");
+}
+
+function entrar(){
+  document.getElementById("login").classList.remove("active");
+  document.getElementById("menu").classList.remove("hidden");
+
+  document.getElementById("userInfo").textContent =
+    "👤 " + atual.nome;
+
+  show("inicio");
+}
+
+function logout(){
+  atual = null;
+
+  document.getElementById("menu").classList.add("hidden");
+  document.getElementById("userInfo").textContent =
+    "Você não está conectado.";
+
+  document.querySelectorAll("main section").forEach(s=>{
+    s.classList.remove("active");
+  });
+
+  document.getElementById("login").classList.add("active");
+}
+
+function show(id){
+  if(!atual)return;
+
+  const secao = document.getElementById(id);
+
+  if(!secao)return;
+
+  document.querySelectorAll("main section").forEach(s=>{
+    s.classList.remove("active");
+  });
+
+  secao.classList.add("active");
+
+  atualizar();
+}
+
+// ------------------------------------
+// FIGURINHAS
+// ------------------------------------
+
+function esc(valor){
+  return String(valor).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function criarCard(f,quantidade=0){
+  const raridade = normalizarRaridade(f.raridade);
+
+  const imagem = f.imagem
+    ? `<img src="${esc(f.imagem)}"
+       alt="${esc(f.nome)}"
+       loading="lazy"
+       onerror="this.style.display='none'">`
+    : `<div style="aspect-ratio:3/4;display:grid;place-items:center;font-size:45px;background:#26344c">🖼️</div>`;
+
+  return `
+  <div class="card ${raridade}">
+    ${imagem}
+    <h3>${esc(f.nome)}</h3>
+    <p>${esc(f.apelido)}</p>
+    <p>${esc(raridade.toUpperCase())}</p>
+    ${quantidade > 0 ? `<p>Quantidade: ${quantidade}</p>` : ""}
+  </div>`;
+}
+
+function quantidadeDe(id){
+  return Math.max(0,Number(inventario()[id]) || 0);
+}
+
+function atualizar(){
+  if(!atual)return;
+
+  const encontrados = figurinhas.filter(f=>quantidadeDe(f.id)>0).length;
+
+  const repetidas = figurinhas.reduce((soma,f)=>{
+    return soma + Math.max(0,quantidadeDe(f.id)-1);
+  },0);
+
+  document.getElementById("total").textContent = encontrados;
+
+  document.getElementById("disponiveis").textContent =
+    Math.max(0,figurinhas.length-encontrados);
+
+  document.getElementById("reps").textContent = repetidas;
+
+  document.getElementById("colecao").innerHTML =
+    figurinhas.map(f=>{
+      const quantidade = quantidadeDe(f.id);
+
+      if(quantidade > 0){
+        return criarCard(f,quantidade);
+      }
+
+      return `
+      <div class="card">
+        <div style="aspect-ratio:3/4;display:grid;place-items:center;font-size:55px;background:#26344c">
+          ❔
+        </div>
+        <h3>Figurinha misteriosa</h3>
+        <p>Ainda não encontrada</p>
+      </div>`;
+    }).join("");
+
+  document.getElementById("duplicadas").innerHTML =
+    figurinhas
+      .filter(f=>quantidadeDe(f.id)>1)
+      .map(f=>criarCard(f,quantidadeDe(f.id)))
+      .join("") || "<p>Nenhuma repetida ainda!</p>";
+
+  document.getElementById("recentes").innerHTML =
+    figurinhas
+      .filter(f=>quantidadeDe(f.id)>0)
+      .slice(-3)
+      .map(f=>criarCard(f,quantidadeDe(f.id)))
+      .join("") || "<p>Abra seu primeiro pacote!</p>";
+
+  atualizarLoja();
+}
+
+// ------------------------------------
+// LOJINHA
+// ------------------------------------
+
+function valorFigurinha(f){
+  return VALORES_FIGURINHAS[normalizarRaridade(f.raridade)] || 5;
+}
+
+function calcularValorRepetidas(){
+  return figurinhas.reduce((saldo,f)=>{
+    const repetidas = Math.max(0,quantidadeDe(f.id)-1);
+    return saldo + repetidas * valorFigurinha(f);
+  },0);
+}
+
+// Inicializa o saldo das contas antigas uma única vez.
+// O valor é calculado a partir das repetidas que já existiam.
+function inicializarSaldoAntigo(){
+  if(!atual || !catalogoCarregado)return;
+
+  if(atual.lojinhaInicializada === true)return;
+
+  atual.lojinhaSaldo = calcularValorRepetidas();
+  atual.lojinhaInicializada = true;
+
+  guardar();
+}
+
+function calcularSaldo(){
+  if(!atual)return 0;
+
+  inicializarSaldoAntigo();
+
+  return Math.max(0,Number(atual.lojinhaSaldo)||0);
+}
+
+function atualizarLoja(){
+  if(!atual)return;
+
+  document.getElementById("saldoLoja").textContent = calcularSaldo();
+
+  document.getElementById("catalogoLoja").innerHTML =
+    figurinhas.map(f=>{
+      const preco = valorFigurinha(f);
+      const raridade = normalizarRaridade(f.raridade);
+
+      const imagem = f.imagem
+        ? `<img src="${esc(f.imagem)}"
+           alt="${esc(f.nome)}"
+           loading="lazy"
+           onerror="this.style.display='none'">`
+        : `<div style="aspect-ratio:3/4;display:grid;place-items:center;font-size:45px;background:#26344c">🖼️</div>`;
+
+      return `
+      <div class="card ${raridade}">
+        ${imagem}
+        <h3>${esc(f.nome)}</h3>
+        <p>${esc(f.apelido)}</p>
+        <p>${esc(raridade.toUpperCase())}</p>
+        <p>💰 Preço: ${preco} créditos</p>
+        <button data-id="${esc(f.id)}"
+          onclick="comprarFigurinha(this.dataset.id)">
+          COMPRAR
+        </button>
+      </div>`;
+    }).join("") || "<p>Não há figurinhas no catálogo.</p>";
+}
+
+function comprarFigurinha(id){
+  if(!atual || !catalogoCarregado)return;
+
+  const f = figurinhas.find(x=>x.id===String(id));
+
+  if(!f){
+    alert("Figurinha não encontrada!");
+    return;
+  }
+
+  const saldo = calcularSaldo();
+  const preco = valorFigurinha(f);
+
+  if(saldo < preco){
+    alert(
+      "Créditos insuficientes!\n" +
+      "Preço: " + preco + "\n" +
+      "Seu saldo: " + saldo
+    );
+    return;
+  }
+
+  const saldoAnterior = atual.lojinhaSaldo;
+  const quantidadeAnterior = quantidadeDe(f.id);
+
+  atual.lojinhaSaldo = saldo - preco;
+  atual.inventario[f.id] = quantidadeAnterior + 1;
+
+  if(!guardar()){
+    atual.lojinhaSaldo = saldoAnterior;
+    atual.inventario[f.id] = quantidadeAnterior;
+    return;
+  }
+
+  atualizar();
+
+  alert("🎉 Você comprou " + f.nome + "!");
+}
+
+// ------------------------------------
+// PACOTINHOS
+// ------------------------------------
+
+function abrirPacote(){
+  if(!atual){
+    alert("Faça login primeiro!");
+    return;
+  }
+
+  if(!catalogoCarregado || !figurinhas.length){
+    alert("O catálogo ainda não foi carregado!");
+    return;
+  }
+
+  // Garante que o saldo antigo esteja inicializado
+  // antes de começar a ganhar créditos.
+  inicializarSaldoAntigo();
+
+  const resultado = document.getElementById("resultado");
+  resultado.innerHTML = "";
+
+  const inventarioAnterior = {...atual.inventario};
+  const saldoAnterior = atual.lojinhaSaldo;
+
+  for(let i=0;i<3;i++){
+    const f = figurinhas[Math.floor(Math.random()*figurinhas.length)];
+
+    const quantidadeAnterior = quantidadeDe(f.id);
+
+    atual.inventario[f.id] = quantidadeAnterior + 1;
+
+    // A primeira cópia não vale créditos.
+    // Cada cópia adicional obtida no pacote gera créditos.
+    if(quantidadeAnterior >= 1){
+      atual.lojinhaSaldo =
+        (Number(atual.lojinhaSaldo)||0) + valorFigurinha(f);
+    }
+
+    resultado.innerHTML += criarCard(f);
+  }
+
+  if(!guardar()){
+    atual.inventario = inventarioAnterior;
+    atual.lojinhaSaldo = saldoAnterior;
+
+    resultado.innerHTML =
+      "<p>Não foi possível salvar as figurinhas.</p>";
+
+    atualizar();
+    return;
+  }
+
+  atualizar();
+}
+
+// ------------------------------------
 // INICIALIZAÇÃO
-// =====================================
+// ------------------------------------
 
 carregarCatalogo();
-
 </script>
 
 </body>
