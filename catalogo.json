@@ -118,5 +118,47 @@
     "apelido": "qui medu",
     "raridade": "lendaria",
     "imagem": "figurinhas/idia Ghostface.png"
+  },
+  {
+    "id": 18,
+    "nome": "absolute radiação",
+    "apelido": "provavelmente essa figurinha é uma alucinação da limonada radioativa",
+    "raridade": "epica",
+    "imagem": "figurinhas/absolute radiação.png"
+  },
+  {
+    "id": 19,
+    "nome": "skully crise existencial",
+    "apelido": "aa propria caveira do Shakespeare",
+    "raridade": "lendaria",
+    "imagem": "figurinhas/skully crise existencial.png"
+  },
+  {
+    "id": 20,
+    "nome": "vilgirnha",
+    "apelido": "igualzinho",
+    "raridade": "rara",
+    "imagem": "figurinhas/vilgirnha.png"
+  },
+  {
+    "id": 21,
+    "nome": "malleus paquera",
+    "apelido": "nao caia na sua labia",
+    "raridade": "comum",
+    "imagem": "figurinhas/malleus paquera.png"
+  },
+  {
+    "id": 22,
+    "nome": "idia tirando desfarce",
+    "apelido": ":0 TAN TAN TAN",
+    "raridade": "rara",
+    "imagem": "figurinhas/idia tirando desfarce.png"
+  },
+  {
+    "id": 23,
+    "nome": "malleus idia coração",
+    "apelido": "que coisa linda 😭",
+    "raridade": "lendaria",
+    "imagem": "figurinhas/malleus idia coração.png"
   }
 ]
