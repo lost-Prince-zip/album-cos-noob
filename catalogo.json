@@ -32,14 +32,14 @@
     "id": 5,
     "nome": "absolute skully",
     "apelido": "⭐",
-    "raridade": "comum",
+    "raridade": "epica",
     "imagem": "figurinhas/absolute skully.png"
   },
   {
     "id": 6,
     "nome": "limonada radioativa",
     "apelido": "nao tome por favor",
-    "raridade": "comum",
+    "raridade": "rara",
     "imagem": "figurinhas/limonada radioativa.png"
   },
   {
@@ -102,7 +102,7 @@
     "id": 15,
     "nome": "kalim careca gag tambem",
     "apelido": "sombrancelha da mc mirella",
-    "raridade": "comum",
+    "raridade": "epica",
     "imagem": "figurinhas/kalim careca gag tambem.png"
   },
   {
